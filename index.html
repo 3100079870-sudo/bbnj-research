@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBNJ实施背景下北极公海环境影响评价制度衔接研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #042C53;
+    --navy-mid: #185FA5;
+    --navy-light: #E6F1FB;
+    --navy-pale: #F0F6FC;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --amber: #854F0B;
+    --amber-light: #FAEEDA;
+    --coral: #993C1D;
+    --coral-light: #FAECE7;
+    --purple: #3C3489;
+    --purple-light: #EEEDFE;
+    --text: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+    --border: rgba(4,44,83,0.12);
+    --bg: #f8fafd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-meta {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .hero h1 span { color: #85B7EB; }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin-bottom: 36px;
+  }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-tag {
+    padding: 5px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* Nav */
+  .nav-wrap {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 0 40px;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--text-light);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-btn:hover { color: var(--navy-mid); }
+  .nav-btn.active { color: var(--navy); border-bottom-color: var(--navy); font-weight: 500; }
+
+  /* Main */
+  .main { max-width: 860px; margin: 0 auto; padding: 48px 40px 80px; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Section header */
+  .sec-header { margin-bottom: 32px; }
+  .sec-num { font-size: 11px; letter-spacing: 0.15em; color: var(--navy-mid); text-transform: uppercase; margin-bottom: 8px; }
+  .sec-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  /* Cards */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+  .badge-blue { background: var(--navy-light); color: #0C447C; }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+  .badge-coral { background: var(--coral-light); color: var(--coral); }
+
+  /* Grid */
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+
+  /* List item */
+  .list-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .list-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--amber-light);
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .list-num.coral { background: var(--coral-light); color: var(--coral); }
+  .list-num.teal { background: var(--teal-light); color: var(--teal); }
+  .list-num.blue { background: var(--navy-light); color: var(--navy-mid); }
+  .list-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .list-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+  /* Flow */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .flow-step {
+    background: var(--navy-light);
+    color: #0C447C;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .flow-step.end { background: var(--teal-light); color: var(--teal); }
+  .flow-arrow { color: var(--text-light); font-size: 16px; }
+
+  /* Metric */
+  .metric {
+    background: var(--navy-pale);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .metric-num { font-size: 32px; font-weight: 600; color: var(--navy); font-family: 'Noto Serif SC', serif; }
+  .metric-label { font-size: 12px; color: var(--text-mid); margin-top: 4px; }
+
+  /* Innovation card */
+  .innov-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: border-color 0.2s;
+  }
+  .innov-card:hover { border-color: var(--navy-mid); }
+  .innov-card.featured { border-color: var(--navy-mid); border-width: 2px; }
+  .innov-num { font-size: 11px; color: var(--text-light); margin-bottom: 6px; letter-spacing: 0.1em; }
+  .innov-title { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+  .innov-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+  /* Path card */
+  .path-card {
+    border-left: 3px solid var(--navy-mid);
+    padding: 12px 16px;
+    background: var(--navy-pale);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 10px;
+  }
+  .path-title { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+  .path-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+  /* Output row */
+  .output-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+  .output-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: var(--navy-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+    color: var(--navy-mid);
+  }
+
+  /* Feature row */
+  .feature-row {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-row:last-child { border-bottom: none; }
+  .feature-icon { font-size: 18px; color: var(--navy-mid); margin-top: 2px; }
+
+  /* Tag row */
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { padding: 4px 12px; border-radius: 100px; background: var(--navy-pale); border: 1px solid var(--border); font-size: 12px; color: var(--text-mid); }
+
+  /* Footer */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 40px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  p { font-size: 14px; color: var(--text-mid); line-height: 1.75; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px 40px; }
+    .nav { padding: 0 8px; }
+    .main { padding: 32px 20px 60px; }
+    .card { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">2026中国国际大学生创新大赛 · 法卓24 刘雅琪 · 指导老师：李兴宇</div>
+    <h1>BBNJ实施背景下<br><span>北极公海环境影响评价</span><br>制度衔接研究</h1>
+    <p class="hero-sub">聚焦《联合国海洋法公约》下BBNJ协定在中国法律体系中的落地路径，以环境影响评价为核心切入点，系统分析制度缺口与承接方案。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">国际海洋法</span>
+      <span class="hero-tag">BBNJ协定</span>
+      <span class="hero-tag">环境影响评价</span>
+      <span class="hero-tag">北极公海</span>
+      <span class="hero-tag">中国法承接</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav" id="nav">
+    <button class="nav-btn active" data-sec="bg">01 &nbsp;项目背景</button>
+    <button class="nav-btn" data-sec="content">02 &nbsp;研究内容</button>
+    <button class="nav-btn" data-sec="innov">03 &nbsp;创新特点</button>
+    <button class="nav-btn" data-sec="output">04 &nbsp;预期成果</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- 01 项目背景 -->
+  <div class="section active" id="sec-bg">
+    <div class="sec-header">
+      <div class="sec-num">Section 01</div>
+      <div class="sec-title">项目背景</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <span class="badge badge-blue">什么是 BBNJ 协定？</span>
+        <div class="card-title">国家管辖外区域海洋生物多样性协定</div>
+        <p>《联合国海洋法公约》框架下第三个执行协定，2023年正式通过，2025年1月17日正式生效。覆盖全球 2/3 以上公海与国际海底区域，首次为 ABNJ 构建起有约束力的整体性法律框架，标志着全球海洋治理从"规则谈判"正式迈入"制度实施"的新阶段。</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-teal">四大核心制度</span>
+        <div class="list-item">
+          <div class="list-num teal">一</div>
+          <div><div class="list-title">海洋遗传资源惠益分享</div></div>
+        </div>
+        <div class="list-item">
+          <div class="list-num teal">二</div>
+          <div><div class="list-title">划区管理工具</div></div>
+        </div>
+        <div class="list-item">
+          <div class="list-num blue">三</div>
+          <div>
+            <div class="list-title" style="color:var(--navy-mid)">环境影响评价 ← 本研究聚焦</div>
+            <div class="list-desc">程序链条完整，最能体现新旧规则摩擦</div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="list-num teal">四</div>
+          <div><div class="list-title">能力建设与技术转让</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-amber">为什么选 EIA 为研究切口？</span>
+      <div class="grid3" style="margin-top:8px">
+        <div>
+          <div class="list-title" style="margin-bottom:6px">🛡 生态预防核心工具</div>
+          <p>EIA 是海洋生态预防性保护的核心机制，最能体现制度张力与保护效能。</p>
+        </div>
+        <div>
+          <div class="list-title" style="margin-bottom:6px">⚙ 程序属性最强</div>
+          <p>程序法属性突出，启动门槛、审查、结论与监督形成完整链条，新旧规则摩擦最易显现。</p>
+        </div>
+        <div>
+          <div class="list-title" style="margin-bottom:6px">⚓ 直接关乎中国利益</div>
+          <p>与中国北极科研、航运等活动的程序便利直接相关，研究具有紧迫现实意义。</p>
+        </div>
+      </div>
+      <div style="background:var(--navy-pale);border-radius:8px;padding:12px 16px;margin-top:4px">
+        <p style="font-size:13px;color:var(--navy);font-weight:500">核心判断：EIA 最能集中体现"新规则进入旧体系"的磨合问题，是制度衔接研究的最佳突破口。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-purple">为什么以我国涉北极公海活动为视角？</span>
+      <div class="list-item">
+        <div class="list-num" style="background:var(--purple-light);color:var(--purple)">1</div>
+        <div>
+          <div class="list-title">适用场景典型</div>
+          <div class="list-desc">北极公海属 ABNJ 海域，是中国科研机构、航运企业已开展并可能扩展活动的区域，具有直接适用场景。</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-num" style="background:var(--purple-light);color:var(--purple)">2</div>
+        <div>
+          <div class="list-title">治理需求迫切</div>
+          <div class="list-desc">该区域生态脆弱性与气候变化敏感性突出，是 BBNJ 环评义务最可能被激活的场景之一。</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-num" style="background:var(--purple-light);color:var(--purple)">3</div>
+        <div>
+          <div class="list-title">规则结构复杂，现实指向性强</div>
+          <div class="list-desc">将抽象的国际义务转化为中国活动主体可感知、可分析的具体制度问题，使"中国法承接"研究具有现实指向。</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;padding:12px 16px;background:var(--teal-light);border-radius:8px">
+        <p style="font-size:13px;color:var(--teal);font-weight:500">结论：北极公海是检验 BBNJ 实施效果最有代表性的场域，北极活动增加使治理从"可讨论"变成"必须回应"。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 研究内容 -->
+  <div class="section" id="sec-content">
+    <div class="sec-header">
+      <div class="sec-num">Section 02</div>
+      <div class="sec-title">研究内容</div>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-blue">研究主线</span>
+      <div class="flow">
+        <div class="flow-step">国际义务识别</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">国内法基础分析</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">制度缺口分析</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">承接路径设计</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step end">国内法承接方案</div>
+      </div>
+      <p>以 BBNJ 协定为起点，通过规范分析与场景分析并重的方法，最终形成可操作的中国法承接路径设计。</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-amber">五大制度缺口</span>
+      <div class="card-title">BBNJ 环评义务与现行中国法之间的主要制度缺口</div>
+      <div class="list-item">
+        <div class="list-num coral">1</div>
+        <div>
+          <div class="list-title">适用范围缺口</div>
+          <div class="list-desc">现行国内环评法律未明确覆盖 ABNJ 区域的活动主体，中国企业、科研机构从事公海活动时缺乏明确法律依据。</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-num coral">2</div>
+        <div>
+          <div class="list-title">启动标准缺口</div>
+          <div class="list-desc">触发环评的门槛判断标准缺乏与 BBNJ 的对接规则，"重大不利影响"等关键概念尚无国内操作细则。</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-num coral">3</div>
+        <div>
+          <div class="list-title">主管体制缺口</div>
+          <div class="list-desc">多部门职能交叉（生态环境部、自然资源部、交通运输部等），缺乏统一的涉外 ABNJ 环评主管机构与协调机制。</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-num coral">4</div>
+        <div>
+          <div class="list-title">程序接口缺口</div>
+          <div class="list-desc">审查、公开、评议程序缺乏与 BBNJ 国际程序（向 BBNJ 科技机构提交、国际评议等）的衔接机制。</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-num coral">5</div>
+        <div>
+          <div class="list-title">后续监督缺口</div>
+          <div class="list-desc">结论执行与持续监督机制在现行法律体系中尚属空白，无法满足 BBNJ 对活动后持续监测的要求。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-teal">中国法承接路径设计</span>
+      <div style="margin-top:10px">
+        <div class="path-card">
+          <div class="path-title">路径一：修订《环境影响评价法》</div>
+          <div class="path-desc">增设专章或特别规定，明确 ABNJ 活动环评义务的适用对象、启动条件和基本程序，从根本上解决适用范围与启动标准缺口。</div>
+        </div>
+        <div class="path-card">
+          <div class="path-title">路径二：完善《海洋环境保护法》</div>
+          <div class="path-desc">补充涉公海活动环境保护与环评条款，形成更贴近海洋事务管理逻辑的制度接口，弥补主管体制与程序接口缺口。</div>
+        </div>
+        <div class="path-card">
+          <div class="path-title">路径三：行政法规 / 部门规章先行</div>
+          <div class="path-desc">通过行政法规、部门规章或联合规范性文件，先行明确程序门槛、审查流程和部门分工，缩短制度回应周期，为立法修订争取时间。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 创新特点 -->
+  <div class="section" id="sec-innov">
+    <div class="sec-header">
+      <div class="sec-num">Section 03</div>
+      <div class="sec-title">创新特点</div>
+    </div>
+
+    <div class="grid5" style="margin-bottom:24px">
+      <div class="innov-card">
+        <div class="innov-num">01</div>
+        <div class="innov-title">选题创新</div>
+        <div class="innov-desc">聚焦 BBNJ 实施阶段的中国法回应，而非停留于条约文本的一般性介绍。</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-num">02</div>
+        <div class="innov-title">研究对象创新</div>
+        <div class="innov-desc">单以 EIA 为核心，集中破解制度磨合难题，避免面面俱到的泛化研究。</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-num">03</div>
+        <div class="innov-title">问题意识创新</div>
+        <div class="innov-desc">将制度衔接转化为适用范围、启动标准、主管体制、程序接口等具体法学问题。</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-num">04</div>
+        <div class="innov-title">方法创新</div>
+        <div class="innov-desc">规范分析与场景分析并重，以涉北极公海活动为具体场景检验制度供给能力。</div>
+      </div>
+      <div class="innov-card featured">
+        <div class="innov-num" style="color:var(--navy-mid)">05</div>
+        <div class="innov-title" style="color:var(--navy-mid)">路径闭环 ★</div>
+        <div class="innov-desc">构建"国际义务识别—国内法检视—制度缺口分析—承接路径设计"的完整闭环。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-blue">研究定位</span>
+      <p style="margin-bottom:12px">本研究有别于以往停留在条约解读层面的研究，致力于将抽象的国际条约义务转化为可操作的国内制度方案，填补 BBNJ 协定实施阶段中国法回应的研究空白。</p>
+      <div class="tag-row">
+        <span class="tag">制度衔接</span>
+        <span class="tag">法律移植</span>
+        <span class="tag">比较法研究</span>
+        <span class="tag">规范分析</span>
+        <span class="tag">场景检验</span>
+        <span class="tag">UNCLOS体系</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 预期成果 -->
+  <div class="section" id="sec-output">
+    <div class="sec-header">
+      <div class="sec-num">Section 04</div>
+      <div class="sec-title">预期成果</div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:24px">
+      <div class="metric"><div class="metric-num">1</div><div class="metric-label">学术论文</div></div>
+      <div class="metric"><div class="metric-num">1</div><div class="metric-label">项目研究报告</div></div>
+      <div class="metric"><div class="metric-num">1</div><div class="metric-label">法规文献资料包</div></div>
+      <div class="metric"><div class="metric-num">N</div><div class="metric-label">制度图示与对照表</div></div>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-blue">成果详情</span>
+      <div style="margin-top:12px">
+        <div class="output-row">
+          <div class="output-icon">📄</div>
+          <div>
+            <div class="list-title">学术论文</div>
+            <div class="list-desc">在条件允许的情况下向学生学术论坛或国际法、海洋法相关期刊投稿，推动研究成果进入学术对话。</div>
+          </div>
+        </div>
+        <div class="output-row">
+          <div class="output-icon">📋</div>
+          <div>
+            <div class="list-title">项目研究报告</div>
+            <div class="list-desc">对研究全过程完整呈现，作为项目结项的核心材料，系统记录从问题识别到路径设计的完整思路。</div>
+          </div>
+        </div>
+        <div class="output-row">
+          <div class="output-icon">📚</div>
+          <div>
+            <div class="list-title">法规文献资料包</div>
+            <div class="list-desc">系统整理 BBNJ 协定、UNCLOS、中国国内法规范及北极治理相关文献，形成可复用的研究数据库。</div>
+          </div>
+        </div>
+        <div class="output-row">
+          <div class="output-icon">📊</div>
+          <div>
+            <div class="list-title">制度图示（若干）</div>
+            <div class="list-desc">制度对照表、程序衔接关系图、中国法承接框架图等可视化图示，直观呈现研究核心结论。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  BBNJ 实施背景下北极公海环境影响评价制度衔接研究 &nbsp;·&nbsp; 法卓24 刘雅琪 &nbsp;·&nbsp; 指导老师：李兴宇 &nbsp;·&nbsp; 2026中国国际大学生创新大赛
+</footer>
+
+<script>
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sec-' + btn.dataset.sec).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
